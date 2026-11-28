@@ -1,0 +1,263 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  .iw-rn {
+    --rn-cream: #FFFDF7;
+    --rn-soft: #F3EFF8;
+    --rn-line: #E4DFF0;
+    --rn-ink: #2E2843;
+    --rn-muted: #6F6A86;
+    --rn-lav: #8E7FC4;
+    --rn-gold: #B8966A;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--rn-ink);
+    background: linear-gradient(180deg, #EFE9F8 0%, #F7F3FB 14%, #FFFDF7 30%, #FBF6EC 52%, #F6EFE2 70%, #F1ECF8 100%);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .iw-rn *, .iw-rn *::before, .iw-rn *::after { box-sizing: border-box; }
+  .iw-rn h1, .iw-rn h2, .iw-rn h3, .iw-rn p, .iw-rn ul, .iw-rn ol { margin: 0; padding: 0; }
+  .iw-rn a:focus-visible, .iw-rn summary:focus-visible { outline: 2px solid var(--rn-gold); outline-offset: 3px; }
+  .iw-rn .rn-wrap { max-width: 700px; margin: 0 auto; }
+  .iw-rn .rn-chapter { padding: 34px 6vw; }
+
+  /* Hero */
+  .iw-rn .rn-hero { position: relative; overflow: hidden; text-align: center; padding: 64px 6vw 26px; }
+  .iw-rn .rn-wheel { display: block; width: clamp(230px, 52vw, 310px); height: auto; margin: 0 auto 22px; position: relative; z-index: 1; }
+  .iw-rn .rn-hero-in { position: relative; z-index: 1; }
+  .iw-rn .rn-label {
+    display: block; font-weight: 700; font-size: 12px; letter-spacing: .16em; color: var(--rn-gold); margin-bottom: 12px;
+  }
+  .iw-rn h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300;
+    font-size: clamp(50px, 10vw, 90px); line-height: 1.02;
+  }
+  .iw-rn .rn-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+    font-size: clamp(22px, 3.6vw, 30px); line-height: 1.4; color: var(--rn-gold); margin: 14px auto 0; max-width: 700px; text-wrap: balance;
+  }
+  .iw-rn .rn-dates { margin: 18px 0 0; font-size: 15px; letter-spacing: .04em; color: var(--rn-muted); }
+
+  /* Sternenstaub */
+  .iw-rn .rn-dust {
+    position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s);
+    border-radius: 50%; background: var(--c); opacity: 0;
+    animation: rn-fall var(--d) linear var(--l) infinite;
+  }
+  @keyframes rn-fall {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translate(14px, 300px); }
+    90% { opacity: 1; }
+    100% { transform: translate(-6px, 640px); opacity: 0; }
+  }
+
+  /* Kapitel */
+  .iw-rn h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400;
+    font-size: clamp(32px, 5.4vw, 46px); line-height: 1.18; text-align: center; margin-bottom: 24px; text-wrap: balance;
+  }
+  .iw-rn h2 em { font-style: italic; color: var(--rn-lav); }
+  .iw-rn .rn-wrap p { font-size: 17px; margin-bottom: 18px; }
+  .iw-rn .rn-lead-p em {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.28em; color: var(--rn-gold); margin-right: 4px;
+  }
+  .iw-rn .rn-center { text-align: center; }
+  .iw-rn .rn-orn { display: block; margin: 0 auto 18px; color: var(--rn-gold); height: auto; }
+  .iw-rn .rn-div { display: flex; justify-content: center; padding: 22px 0 8px; }
+  .iw-rn .rn-phases { height: auto; max-width: 100%; }
+  .iw-rn .rn-div .rn-orn { margin-bottom: 0; }
+
+  .iw-rn .rn-for-title {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: 26px; text-align: center; color: var(--rn-gold); margin: 34px 0 16px;
+  }
+  .iw-rn .rn-for { list-style: none; max-width: 560px; margin: 0 auto; }
+  .iw-rn .rn-for li { position: relative; padding: 0 0 12px 32px; font-size: 16.5px; }
+  .iw-rn .rn-for li::before { content: '\2726'; position: absolute; left: 2px; top: 1px; color: var(--rn-gold); font-size: 15px; }
+
+  /* Weg */
+  .iw-rn .rn-path { list-style: none; margin: 34px 0 0 14px; padding-left: 32px; position: relative; }
+  .iw-rn .rn-path::before {
+    content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px;
+    background: linear-gradient(180deg, var(--rn-gold), #C8BFE7);
+  }
+  .iw-rn .rn-path li { position: relative; padding-bottom: 34px; }
+  .iw-rn .rn-path li:last-child { padding-bottom: 0; }
+  .iw-rn .rn-path li::before {
+    content: ''; position: absolute; left: -38px; top: 9px; width: 13px; height: 13px; border-radius: 50%;
+    background: #FFFDF7; border: 2px solid var(--rn-gold);
+  }
+  .iw-rn .rn-path .rn-when { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--rn-gold); margin: 0 0 2px !important; }
+  .iw-rn .rn-path h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.25; margin-bottom: 6px;
+  }
+  .iw-rn .rn-path p { font-size: 16.5px; margin: 0 !important; color: var(--rn-muted); }
+
+  /* Buchen */
+  .iw-rn .rn-book {
+    max-width: 640px; margin: 0 auto; text-align: center; padding: 46px 28px 40px;
+    background: rgba(255,255,255,.72); border: 1px solid #E8D9B0; border-radius: 22px;
+    box-shadow: 0 14px 50px rgba(184,150,106,.14);
+  }
+  .iw-rn .rn-book h2 { margin-bottom: 8px; }
+  .iw-rn .rn-price {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300;
+    font-size: clamp(64px, 12vw, 96px); line-height: 1; margin-top: 8px;
+  }
+  .iw-rn .rn-price small { font-size: .38em; color: var(--rn-muted); margin-left: 4px; }
+  .iw-rn .rn-forall { color: var(--rn-muted); margin: 10px 0 0 !important; font-size: 16px !important; }
+  .iw-rn .rn-btn {
+    display: inline-block; margin-top: 26px; padding: 17px 42px; background: var(--rn-ink); color: #FFFFFF;
+    text-decoration: none; border-radius: 40px; font-weight: 700; font-size: 14px; letter-spacing: .07em; transition: background .2s;
+  }
+  .iw-rn .rn-btn:hover { background: var(--rn-gold); }
+  .iw-rn .rn-after { margin: 32px auto 0; max-width: 480px; text-align: left; }
+  .iw-rn .rn-after h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 21px; text-align: center; margin-bottom: 10px;
+  }
+  .iw-rn .rn-after ol { padding-left: 22px; }
+  .iw-rn .rn-after li { font-size: 15.5px; margin-bottom: 6px; color: var(--rn-muted); }
+
+  /* Fragen */
+  .iw-rn .rn-faq { max-width: 640px; margin: 44px auto 0; }
+  .iw-rn .rn-faq details { border-bottom: 1px solid var(--rn-line); padding: 16px 0; }
+  .iw-rn .rn-faq details:first-of-type { border-top: 1px solid var(--rn-line); }
+  .iw-rn .rn-faq summary {
+    cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 600;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .iw-rn .rn-faq summary::-webkit-details-marker { display: none; }
+  .iw-rn .rn-faq summary::after { content: '+'; color: var(--rn-gold); font-size: 26px; font-weight: 300; line-height: 1; }
+  .iw-rn .rn-faq details[open] summary::after { content: '\2212'; }
+  .iw-rn .rn-faq details p { margin: 12px 0 0; font-size: 15.5px; color: var(--rn-muted); }
+  .iw-rn .rn-faq a { color: var(--rn-ink); }
+  .iw-rn .rn-end { padding-bottom: 70px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iw-rn .rn-dust { animation: none; opacity: .5; top: 30%; }
+    .iw-rn .rn-btn { transition: none; }
+  }
+</style>
+
+<div class="iw-rn" id="rauhnaechte">
+
+  <!-- ANFANG -->
+  <header class="rn-hero">
+    <div aria-hidden="true"><span class="rn-dust" style="--x:62%;--s:3px;--d:27s;--l:-26s;--c:rgba(184,150,106,.55)"></span><span class="rn-dust" style="--x:65%;--s:5px;--d:16s;--l:-13s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:64%;--s:3px;--d:18s;--l:-13s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:39%;--s:2px;--d:24s;--l:-0s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:41%;--s:3px;--d:29s;--l:-21s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:75%;--s:2px;--d:18s;--l:-17s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:15%;--s:2px;--d:19s;--l:-6s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:86%;--s:3px;--d:20s;--l:-6s;--c:rgba(184,150,106,.55)"></span><span class="rn-dust" style="--x:62%;--s:3px;--d:29s;--l:-19s;--c:rgba(168,152,216,.75)"></span><span class="rn-dust" style="--x:31%;--s:3px;--d:22s;--l:-26s;--c:rgba(168,152,216,.75)"></span><span class="rn-dust" style="--x:8%;--s:3px;--d:27s;--l:-16s;--c:rgba(184,150,106,.55)"></span><span class="rn-dust" style="--x:67%;--s:3px;--d:17s;--l:-10s;--c:rgba(168,152,216,.75)"></span><span class="rn-dust" style="--x:48%;--s:3px;--d:19s;--l:-13s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:7%;--s:2px;--d:29s;--l:-10s;--c:rgba(168,152,216,.75)"></span><span class="rn-dust" style="--x:4%;--s:4px;--d:21s;--l:-16s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:45%;--s:3px;--d:25s;--l:-27s;--c:rgba(184,150,106,.75)"></span><span class="rn-dust" style="--x:75%;--s:4px;--d:21s;--l:-10s;--c:rgba(184,150,106,.55)"></span><span class="rn-dust" style="--x:26%;--s:4px;--d:18s;--l:-21s;--c:rgba(168,152,216,.75)"></span></div>
+    <svg class="rn-wheel" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><defs><mask id="rn-cm"><rect width="300" height="300" fill="#fff"/><circle cx="166" cy="142" r="30" fill="#000"/></mask></defs><circle cx="150" cy="150" r="140" fill="none" stroke="#B8966A" stroke-width=".9" opacity=".8"/><circle cx="150" cy="150" r="134" fill="none" stroke="#B8966A" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".9"/><circle cx="150" cy="150" r="92" fill="none" stroke="#A898D8" stroke-width=".8" opacity=".8"/><circle cx="150" cy="150" r="84" fill="none" stroke="#A898D8" stroke-width=".6" stroke-dasharray="2 5" opacity=".8"/><circle cx="150.00" cy="38.00" r="13" fill="#FFFDF7"/><circle cx="150.00" cy="38.00" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><circle cx="202.05" cy="50.83" r="13" fill="#FFFDF7"/><circle cx="202.05" cy="50.83" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M202.05,41.33 A9.50,9.50 0 0 1 202.05,60.33 A8.41,9.50 0 0 0 202.05,41.33 Z" fill="#B8966A" opacity=".9"/><circle cx="242.17" cy="86.38" r="13" fill="#FFFDF7"/><circle cx="242.17" cy="86.38" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M242.17,76.88 A9.50,9.50 0 0 1 242.17,95.88 A5.40,9.50 0 0 0 242.17,76.88 Z" fill="#B8966A" opacity=".9"/><circle cx="261.18" cy="136.50" r="13" fill="#FFFDF7"/><circle cx="261.18" cy="136.50" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M261.18,127.00 A9.50,9.50 0 0 1 261.18,146.00 A1.15,9.50 0 0 0 261.18,127.00 Z" fill="#B8966A" opacity=".9"/><circle cx="254.72" cy="189.72" r="13" fill="#FFFDF7"/><circle cx="254.72" cy="189.72" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M254.72,180.22 A9.50,9.50 0 0 1 254.72,199.22 A3.37,9.50 0 0 1 254.72,180.22 Z" fill="#B8966A" opacity=".9"/><circle cx="224.27" cy="233.83" r="13" fill="#FFFDF7"/><circle cx="224.27" cy="233.83" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M224.27,224.33 A9.50,9.50 0 0 1 224.27,243.33 A7.11,9.50 0 0 1 224.27,224.33 Z" fill="#B8966A" opacity=".9"/><circle cx="176.80" cy="258.75" r="13" fill="#FFFDF7"/><circle cx="176.80" cy="258.75" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M176.80,249.25 A9.50,9.50 0 0 1 176.80,268.25 A9.22,9.50 0 0 1 176.80,249.25 Z" fill="#B8966A" opacity=".9"/><circle cx="123.20" cy="258.75" r="13" fill="#FFFDF7"/><circle cx="123.20" cy="258.75" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M123.20,249.25 A9.50,9.50 0 0 1 123.20,268.25 A9.22,9.50 0 0 1 123.20,249.25 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 246.39 0)"/><circle cx="75.73" cy="233.83" r="13" fill="#FFFDF7"/><circle cx="75.73" cy="233.83" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M75.73,224.33 A9.50,9.50 0 0 1 75.73,243.33 A7.11,9.50 0 0 1 75.73,224.33 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 151.46 0)"/><circle cx="45.28" cy="189.72" r="13" fill="#FFFDF7"/><circle cx="45.28" cy="189.72" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M45.28,180.22 A9.50,9.50 0 0 1 45.28,199.22 A3.37,9.50 0 0 1 45.28,180.22 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 90.56 0)"/><circle cx="38.82" cy="136.50" r="13" fill="#FFFDF7"/><circle cx="38.82" cy="136.50" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M38.82,127.00 A9.50,9.50 0 0 1 38.82,146.00 A1.15,9.50 0 0 0 38.82,127.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 77.63 0)"/><circle cx="57.83" cy="86.38" r="13" fill="#FFFDF7"/><circle cx="57.83" cy="86.38" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M57.83,76.88 A9.50,9.50 0 0 1 57.83,95.88 A5.40,9.50 0 0 0 57.83,76.88 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 115.65 0)"/><circle cx="97.95" cy="50.83" r="13" fill="#FFFDF7"/><circle cx="97.95" cy="50.83" r="9.50" fill="none" stroke="#B8966A" stroke-width="1.1"/><path d="M97.95,41.33 A9.50,9.50 0 0 1 97.95,60.33 A8.41,9.50 0 0 0 97.95,41.33 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 195.90 0)"/><line x1="172.0" y1="60.7" x2="173.5" y2="54.8" stroke="#A898D8" stroke-width=".8"/><line x1="211.0" y1="81.1" x2="215.0" y2="76.6" stroke="#A898D8" stroke-width=".8"/><line x1="236.0" y1="117.4" x2="241.6" y2="115.2" stroke="#A898D8" stroke-width=".8"/><line x1="241.3" y1="161.1" x2="247.3" y2="161.8" stroke="#A898D8" stroke-width=".8"/><line x1="225.7" y1="202.3" x2="230.7" y2="205.7" stroke="#A898D8" stroke-width=".8"/><line x1="192.8" y1="231.5" x2="195.5" y2="236.8" stroke="#A898D8" stroke-width=".8"/><line x1="150.0" y1="242.0" x2="150.0" y2="248.0" stroke="#A898D8" stroke-width=".8"/><line x1="107.2" y1="231.5" x2="104.5" y2="236.8" stroke="#A898D8" stroke-width=".8"/><line x1="74.3" y1="202.3" x2="69.3" y2="205.7" stroke="#A898D8" stroke-width=".8"/><line x1="58.7" y1="161.1" x2="52.7" y2="161.8" stroke="#A898D8" stroke-width=".8"/><line x1="64.0" y1="117.4" x2="58.4" y2="115.2" stroke="#A898D8" stroke-width=".8"/><line x1="89.0" y1="81.1" x2="85.0" y2="76.6" stroke="#A898D8" stroke-width=".8"/><line x1="128.0" y1="60.7" x2="126.5" y2="54.8" stroke="#A898D8" stroke-width=".8"/><circle cx="150" cy="150" r="30" fill="#B8966A" mask="url(#rn-cm)" opacity=".95"/><polygon points="120.0,104.0 119.2,107.2 116.0,108.0 119.2,108.8 120.0,112.0 120.8,108.8 124.0,108.0 120.8,107.2" fill="#B8966A" opacity="0.9"/><polygon points="186.0,101.4 185.4,103.4 183.4,104.0 185.4,104.6 186.0,106.6 186.6,104.6 188.6,104.0 186.6,103.4" fill="#B8966A" opacity="0.9"/><polygon points="200.0,164.6 199.3,167.3 196.6,168.0 199.3,168.7 200.0,171.4 200.7,168.7 203.4,168.0 200.7,167.3" fill="#B8966A" opacity="0.9"/><polygon points="108.0,173.4 107.4,175.4 105.4,176.0 107.4,176.6 108.0,178.6 108.6,176.6 110.6,176.0 108.6,175.4" fill="#B8966A" opacity="0.9"/><polygon points="150.0,202.0 149.4,204.4 147.0,205.0 149.4,205.6 150.0,208.0 150.6,205.6 153.0,205.0 150.6,204.4" fill="#B8966A" opacity="0.9"/><polygon points="150.0,93.8 149.5,95.5 147.8,96.0 149.5,96.5 150.0,98.2 150.5,96.5 152.2,96.0 150.5,95.5" fill="#B8966A" opacity="0.9"/></svg>
+    <div class="rn-hero-in">
+      <span class="rn-label">Online Kurs in Mondzeit</span>
+      <h1>Rauhnächte</h1>
+      <p class="rn-sub">Gemeinsam durch die magische Zeit zwischen den Jahren</p>
+      <p class="rn-dates">24. Dezember 2026 bis 6. Januar 2027</p>
+    </div>
+  </header>
+
+  <!-- ZWISCHEN DEN ZEITEN -->
+  <section class="rn-chapter">
+    <div class="rn-wrap">
+      <h2>Eine Zeit <em>zwischen den Zeiten</em></h2>
+      <p>Zwischen dem 24. Dezember und dem 6. Januar liegt etwas ganz Besonderes. Die Nächte sind lang, draußen wird es still, und die Welt hält für einen Moment den Atem an. Das alte Jahr klingt noch nach, das neue ist noch nicht ganz da. Die Rauhnächte sind genau dieser Zwischenraum.</p>
+      <p>In alten Traditionen gelten diese Nächte als magisch. Man sagt, der Schleier ist dünner, und wir hören besser, was in uns wirklich spricht. Jede Nacht steht für einen Monat des kommenden Jahres. Was du träumst, spürst und beobachtest, kann dir zeigen, was dich erwartet und was dich ruft.</p>
+      <p>Gleichzeitig ist es eine Zeit des Loslassens. Wir würdigen, was war, lassen gehen, was nicht mitkommen muss, und sagen dem neuen Jahr, was wir uns wünschen. Nicht mit Druck und guten Vorsätzen, sondern aus der Verbindung zu uns selbst.</p>
+    </div>
+
+    <div class="rn-div"><svg class="rn-phases" viewBox="0 0 224 28" width="196" aria-hidden="true" focusable="false"><circle cx="14.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><circle cx="42.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M42.00,7.00 A7.00,7.00 0 0 1 42.00,21.00 A4.95,7.00 0 0 0 42.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="70.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M70.00,7.00 A7.00,7.00 0 0 1 70.00,21.00 A0.01,7.00 0 0 0 70.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="98.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M98.00,7.00 A7.00,7.00 0 0 1 98.00,21.00 A4.95,7.00 0 0 1 98.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="126.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><circle cx="126.00" cy="14.00" r="7.00" fill="#B8966A" opacity=".9"/><circle cx="154.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M154.00,7.00 A7.00,7.00 0 0 1 154.00,21.00 A4.95,7.00 0 0 1 154.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 308.00 0)"/><circle cx="182.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M182.00,7.00 A7.00,7.00 0 0 1 182.00,21.00 A0.01,7.00 0 0 0 182.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 364.00 0)"/><circle cx="210.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M210.00,7.00 A7.00,7.00 0 0 1 210.00,21.00 A4.95,7.00 0 0 0 210.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 420.00 0)"/></svg></div>
+
+    <div class="rn-wrap" style="margin-top:26px">
+      <h2>Gemeinsam durch <em>diese magische Zeit</em></h2>
+      <p class="rn-center">Du musst diese Tage nicht alleine gehen. Wir begehen die Rauhnächte zur selben Zeit, jede für sich und doch verbunden, und kommen am 6. Januar um 18 Uhr live zusammen.</p>
+      <p class="rn-lead-p"><em>In Mondzeit.</em> Neben den Kalendermonaten arbeitest du auf Wunsch mit den dreizehn Neumonden 2027. Dreizehn Mondmonate, dreizehn Tage, dreizehn Wünsche. Du entscheidest, was sich für dich stimmig anfühlt.</p>
+      <p class="rn-lead-p"><em>Aus gelebter Praxis.</em> Ich begehe die Rauhnächte seit Jahren selbst. Du bekommst meine Lieblingsrituale und die Fragen, die mich jedes Jahr begleiten.</p>
+      <p class="rn-lead-p"><em>Alles im Einklang.</em> Meditation, Workbook und das Ritual der dreizehn Wünsche greifen ineinander. Du musst nichts zusammensuchen, du darfst einfach beginnen.</p>
+      <p class="rn-lead-p"><em>Ein Moment nur für dich.</em> Jeden Tag ein kleiner, fester Raum, in deinem Tempo und zu deiner Tageszeit.</p>
+
+      <h3 class="rn-for-title">Das ist für dich, wenn …</h3>
+      <ul class="rn-for">
+        <li>du spürst, dass das Jahr zu Ende geht und du bewusst innehalten möchtest.</li>
+        <li>du Rituale liebst oder neugierig bist, sie kennenzulernen.</li>
+        <li>du dem neuen Jahr nicht mit Vorsätzen, sondern mit Wünschen und Vertrauen begegnen möchtest.</li>
+        <li>du dir jeden Tag ein paar Minuten für dich nehmen möchtest, ohne dass es kompliziert wird.</li>
+      </ul>
+    </div>
+
+    <div class="rn-div"><svg class="rn-orn" viewBox="0 0 80 150" width="58" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M40 126 C44 126 46 122 43 119 C39 115 31 119 32 126 C33 134 46 137 51 129 C57 120 49 108 38 109 C27 110 22 100 31 94 C41 88 55 85 49 75 C43 65 25 68 29 56 C33 45 50 47 46 35 C44 28 40 26 40 20 L40 11"/><circle cx="40" cy="5.5" r="2.4" fill="currentColor" stroke="none"/></svg></div>
+  </section>
+
+  <!-- DEIN WEG -->
+  <section class="rn-chapter">
+    <div class="rn-wrap">
+      <h2>Dein Weg durch <em>die Rauhnächte</em></h2>
+      <p class="rn-center">Das alles bekommst du, und so läuft es ab.</p>
+      <ol class="rn-path">
+        <li>
+          <p class="rn-when">DIREKT NACH DER BUCHUNG</p>
+          <h3>Dein Workbook</h3>
+          <p>Du lädst es sofort herunter: Journaling für jeden Tag, das Ritual der dreizehn Wünsche mit Wunschzetteln zum Ausschneiden und alle Neumonde 2027. Du kannst es ausdrucken oder am Tablet beschreiben.</p>
+        </li>
+        <li>
+          <p class="rn-when">PER E-MAIL</p>
+          <h3>Meditationen und Einführung</h3>
+          <p>Du bekommst den Link zu den täglichen Meditationen und die Einführung, damit du gut in die Rauhnächte findest.</p>
+        </li>
+        <li>
+          <p class="rn-when">24. DEZEMBER BIS 6. JANUAR</p>
+          <h3>Dreizehn Rauhnächte</h3>
+          <p>Jeden Tag eine geführte Meditation und Journaling im Workbook. Ein kleiner, fester Moment nur für dich: hören, schreiben, nachspüren.</p>
+        </li>
+        <li>
+          <p class="rn-when">6. JANUAR · 18 UHR</p>
+          <h3>Letzter Live Call</h3>
+          <p>Eine Stunde lang schließen wir die Rauhnächte gemeinsam ab, teilen, was sich gezeigt hat, und gehen bewusst ins neue Jahr. Den Link bekommst du per E-Mail.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="rn-div" style="padding-top:34px"><svg class="rn-phases" viewBox="0 0 224 28" width="196" aria-hidden="true" focusable="false"><circle cx="14.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><circle cx="42.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M42.00,7.00 A7.00,7.00 0 0 1 42.00,21.00 A4.95,7.00 0 0 0 42.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="70.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M70.00,7.00 A7.00,7.00 0 0 1 70.00,21.00 A0.01,7.00 0 0 0 70.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="98.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M98.00,7.00 A7.00,7.00 0 0 1 98.00,21.00 A4.95,7.00 0 0 1 98.00,7.00 Z" fill="#B8966A" opacity=".9"/><circle cx="126.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><circle cx="126.00" cy="14.00" r="7.00" fill="#B8966A" opacity=".9"/><circle cx="154.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M154.00,7.00 A7.00,7.00 0 0 1 154.00,21.00 A4.95,7.00 0 0 1 154.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 308.00 0)"/><circle cx="182.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M182.00,7.00 A7.00,7.00 0 0 1 182.00,21.00 A0.01,7.00 0 0 0 182.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 364.00 0)"/><circle cx="210.00" cy="14.00" r="7.00" fill="none" stroke="#B8966A" stroke-width="1"/><path d="M210.00,7.00 A7.00,7.00 0 0 1 210.00,21.00 A4.95,7.00 0 0 0 210.00,7.00 Z" fill="#B8966A" opacity=".9" transform="matrix(-1 0 0 1 420.00 0)"/></svg></div>
+  </section>
+
+  <!-- BUCHEN -->
+  <section class="rn-chapter rn-end" id="buchen">
+    <div class="rn-book">
+      <svg class="rn-orn" viewBox="-20 -20 40 40" width="38" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><g transform="rotate(60)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><g transform="rotate(120)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><g transform="rotate(180)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><g transform="rotate(240)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><g transform="rotate(300)"><path d="M0 0 L0 -16 M-4.2 -12.2 L0 -8 L4.2 -12.2 M-3 -6.2 L0 -3.2 L3 -6.2"/></g><circle r="1.6" fill="currentColor" stroke="none"/></svg>
+      <h2>Komm mit durch <em>die Rauhnächte</em></h2>
+      <div class="rn-price">27<small>€</small></div>
+      <p class="rn-forall">für alles: Workbook, Meditationen, Einführung und Abschluss Call am 6. Januar um 18 Uhr</p>
+      <a class="rn-btn" href="https://checkout.mailerlite.com/checkout/38726" target="_blank" rel="noopener">Jetzt buchen</a>
+
+      <div class="rn-after">
+        <h3>Was nach der Zahlung passiert</h3>
+        <ol>
+          <li>Du lädst dein Workbook direkt nach der Buchung herunter.</li>
+          <li>Per E-Mail bekommst du den Link zu den Meditationen und deine Einführung.</li>
+          <li>Den Link zum Abschluss Call am 6. Januar um 18 Uhr (eine Stunde) bekommst du ebenfalls per E-Mail.</li>
+        </ol>
+      </div>
+      <!-- Hier kannst du bei Bedarf Hinweise zu MwSt. und zum Widerruf bei digitalen Inhalten ergänzen. -->
+    </div>
+
+    <div class="rn-faq">
+      <details>
+        <summary>Wann bekomme ich das Workbook?</summary>
+        <p>Direkt nach der Zahlung. Du lädst es herunter und kannst es ausdrucken oder am Tablet beschreiben. Die Meditationen und die Einführung bekommst du per E-Mail.</p>
+      </details>
+      <details>
+        <summary>Brauche ich Vorerfahrung?</summary>
+        <p>Nein. Das Workbook erklärt die Rauhnächte von Grund auf, und du entscheidest selbst, wie tief du einsteigst.</p>
+      </details>
+      <details>
+        <summary>Was brauche ich dafür?</summary>
+        <p>Ein bisschen Zeit am Tag, Stift und Papier, eine Kerze und eine feuerfeste Schale für das Wunschritual.</p>
+      </details>
+      <details>
+        <summary>Ich habe noch eine Frage.</summary>
+        <p>Schreib mir gern an <a href="mailto:inner.witch@aol.com">inner.witch@aol.com</a>.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
